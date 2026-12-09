@@ -1,0 +1,33 @@
+[package]
+name = "folio"
+version = "1.0.0"
+edition = "2021"
+description = "Source of trippusultan.github.io"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "Node", "NodeList",
+  "CssStyleDeclaration", "DomTokenList", "DomRect", "Event", "EventTarget",
+  "PointerEvent", "MouseEvent", "KeyboardEvent", "SvgElement", "Location", "Request", "RequestInit", "Response", "Headers",
+  "Storage", "IntersectionObserver", "IntersectionObserverEntry",
+  "MediaQueryList", "console",
+  "WheelEvent", "AddEventListenerOptions", "ScrollToOptions", "ScrollBehavior",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

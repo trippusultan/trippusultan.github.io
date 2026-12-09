@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.wasm binary
+art/kit/** linguist-vendored
+src/frame.svg linguist-generated
+src/trays.rs linguist-generated
